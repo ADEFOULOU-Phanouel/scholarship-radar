@@ -1,0 +1,39 @@
+# Feuille de route
+
+Chaque lot se termine par une version publiée (`v0.1` à `v0.4`). Les références F01 à F47 renvoient au [cahier des charges](cahier-des-charges.md).
+
+## Lot 1 · Version minimale — 7 déc. 2026 au 3 janv. 2027 (`v0.1`)
+
+- [ ] Maquettes et charte graphique
+- [ ] Page d'accueil, accueil du nouvel inscrit en 3 étapes, tableau de bord, page Explorer (F25 à F29)
+- [ ] Comptes étudiants, profil avec choix des domaines d'études
+- [ ] Fiches bourses saisies à la main, recherche, filtres, tri (F01 à F03, F09)
+- [x] Score de pertinence : calcul et tests (F42, `backend/app/scoring.py`)
+- [ ] Score de pertinence affiché sur les fiches de bourses
+- [ ] Rappels par e-mail J-30, J-7, J-1 (F05)
+- [ ] Formulaires de préférences par module (F36)
+- [ ] 50 premières fiches, test par un premier groupe d'étudiants
+
+## Lot 2 · Suivi et calendrier — 4 au 31 janv. 2027 (`v0.2`)
+
+- [ ] Suivi des candidatures, calendrier et export .ics, espace documents (F06, F07, F10)
+- [ ] Modules certifications et opportunités rémunérées en saisie manuelle (F14 à F17, F19 à F21, F24)
+- [ ] Favoris, comparateur, suivi visuel, partage, confort (F30 à F32, F35)
+- [ ] Quiz d'orientation (F37)
+- [ ] 150 bourses vérifiées
+
+## Lot 3 · Collecte automatique — 1er févr. au 14 mars 2027 (`v0.3`)
+
+- [ ] Scripts de collecte quotidiens (GitHub Actions)
+- [ ] Extraction des fiches par modèle de langage, file de validation (F08)
+- [ ] Évaluation de l'extraction sur 50 pages annotées, résultat publié dans le README
+- [ ] Tableau de bord (F11)
+- [ ] Assistant IA d'aide à la navigation, avec garde-fous (F38, F41)
+
+## Lot 4 · Ouverture et confort — 15 mars au 30 avr. 2027 (`v0.4`)
+
+- [ ] Ouverture large, rôle contributeur, signalement d'erreurs (F13)
+- [ ] Alertes certifications gratuites et compétitions, règles de travail étudiant par pays (F18, F22, F23)
+- [ ] Carte du monde, recherche en langage naturel, suggestions de l'assistant (F33, F34, F39)
+- [ ] Recommandation des modules par modèle (F40)
+- [ ] Portfolio, points, badges, page publique, export CV (F43 à F47)
