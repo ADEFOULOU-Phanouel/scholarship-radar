@@ -18,20 +18,20 @@ Les tests du module Bourses ont aussi été vérifiés par mutation : en cassant
 
 ## 2. Biais (IA 5)
 
-Méthode : 1 200 bourses **fictives** (5 types × 5 domaines × 5 organismes × 4 couvertures × 2 langues × 2 portées), notées pour 5 profils fictifs d'étudiants béninois en master parlant français, soit 6 000 paires. Même date limite partout. Script : `python -m scripts.audit_score` (depuis `backend/`).
+Résultats après correction de la langue d'enseignement. Méthode : 1 200 bourses **fictives** (5 types × 5 domaines × 5 organismes × 4 couvertures × 2 langues × 2 portées), notées pour 5 profils fictifs d'étudiants béninois en master parlant français, soit 6 000 paires. Même date limite partout. Script : `python -m scripts.audit_score` (depuis `backend/`).
 
 | Dimension | Écart entre groupes | Lecture |
 | --- | --- | --- |
 | Type de bourse (excellence, sociale, partielle, mobilité, assistanat) | 0 point | Aucun biais : le type n'entre pas dans le calcul |
 | Domaine d'études | 0 point | Aucun biais entre informatique, santé, agronomie, lettres, gestion |
-| Organisme | 6 points (entreprise 73,5 contre 79,5 pour un organisme officiel) | Voulu : critère « reconnaissance selon les normes » |
-| Couverture | 10 points (complète 83,8 contre allocation seule 73,8) | Voulu : critère « valeur » |
-| Langue d'enseignement (étudiant francophone) | **17,6 points** (français 86,8 contre anglais 69,2) | **À revoir** |
-| Portée (domaine précis contre tous domaines) | **7,4 points** (84,2 contre 76,8) | **À surveiller** |
+| Organisme | 6 points (entreprise 78,0 contre 84,0 pour un organisme officiel) | Voulu : critère « reconnaissance selon les normes » |
+| Couverture | 9,9 points (complète 88,1 contre allocation seule 78,2) | Voulu : critère « valeur » |
+| Langue d'enseignement (étudiant francophone) | 8,8 points (français 86,8 contre anglais 78,0) ; 17,6 points avant correction | Corrigé : pénalité divisée par deux |
+| Portée (domaine précis contre tous domaines) | **7,3 points** (88,5 contre 81,2) | **À surveiller** |
 
 ## 3. Limites connues et pistes
 
-1. **Langue d'enseignement.** Un programme en anglais perd 17,5 points pour un étudiant qui n'a déclaré que le français. Cela peut faire disparaître de bonnes bourses anglophones, alors que l'anglais s'apprend et qu'un test de langue suffit souvent. Piste : passer le sous-score de 0,5 à 0,75 (écart réduit à environ 9 points), ou demander le niveau d'anglais dans le formulaire de préférences. Décision à prendre par le porteur du projet.
+1. **Langue d'enseignement — corrigé le 1er décembre 2026.** Un programme en anglais perdait 17,5 points pour un étudiant qui n'avait déclaré que le français, ce qui pouvait faire disparaître de bonnes bourses anglophones. Décision du porteur du projet : sous-score passé de 0,5 à 0,75, soit une pénalité de 8,75 points. Un test vérifie cet écart. Piste suivante : demander le niveau d'anglais dans le formulaire de préférences.
 2. **Bourses « tous domaines ».** Elles reçoivent 0,7 en adéquation au profil, contre 1 pour une bourse du domaine exact. De grandes bourses d'État ouvertes à toutes les filières passent donc derrière des bourses plus étroites. Piste : 0,85, à mesurer avec les retours des testeurs.
 3. **Montant.** Le critère « valeur » regarde ce qui est couvert, pas le montant : une allocation de 300 € et une de 1 200 € valent pareil. Piste : comparer les montants par pays d'accueil quand assez de fiches existent.
 4. **Données fictives.** Cet audit ne dit rien de la répartition réelle des bourses ; il faudra le refaire sur les 150 fiches vérifiées du lot 2.

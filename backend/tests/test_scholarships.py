@@ -296,3 +296,11 @@ def test_ics_escapes_special_characters():
 def test_unknown_scholarship_returns_404(client):
     assert client.get(f"/api/scholarships/{uuid4()}").status_code == 404
     assert client.get("/api/scholarships/not-a-uuid").status_code == 422
+
+
+def test_foreign_teaching_language_costs_about_nine_points():
+    # Décision après audit : la pénalité de langue est divisée par deux (17,5 -> 8,75 points).
+    profile = StudentProfile.model_validate(BENIN_MASTER_AI)
+    french = score_scholarship(make(teaching_languages=["fr"]), profile, NOW).score
+    english = score_scholarship(make(teaching_languages=["en"]), profile, NOW).score
+    assert 8 <= french - english <= 9

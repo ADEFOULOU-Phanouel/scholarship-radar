@@ -57,7 +57,7 @@ Version 0.1 : l'API lit 8 fiches **fictives** de démonstration (`backend/app/sc
 
 Une condition éliminatoire non remplie (nationalité exclue, niveau non proposé, date limite passée) donne toujours 0. Code : [`backend/app/scoring.py`](backend/app/scoring.py) et [`backend/app/scholarships/eligibility.py`](backend/app/scholarships/eligibility.py).
 
-Le score a été audité : aucun écart entre types de bourses ni entre domaines d'études ; deux limites connues (langue d'enseignement, bourses « tous domaines ») sont décrites dans [docs/score-audit.md](docs/score-audit.md).
+Le score a été audité : aucun écart entre types de bourses ni entre domaines d'études ; la pénalité de langue d'enseignement a été divisée par deux après audit, et les limites restantes sont décrites dans [docs/score-audit.md](docs/score-audit.md).
 
 ## Démarrer en local
 

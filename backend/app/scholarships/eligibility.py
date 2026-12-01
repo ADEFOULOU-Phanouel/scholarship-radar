@@ -69,8 +69,10 @@ def domain_fit(scholarship: Scholarship, profile: StudentProfile) -> float:
 def language_access(scholarship: Scholarship, profile: StudentProfile) -> float:
     if not scholarship.teaching_languages or not profile.languages:
         return 1.0
-    # Une langue d'enseignement non maîtrisée ne ferme pas la porte : elle s'apprend.
-    return 1.0 if set(profile.languages) & set(scholarship.teaching_languages) else 0.5
+    # Une langue d'enseignement non maîtrisée ne ferme pas la porte : elle s'apprend,
+    # et un test de langue suffit souvent. Pénalité divisée par deux après audit
+    # (docs/score-audit.md).
+    return 1.0 if set(profile.languages) & set(scholarship.teaching_languages) else 0.75
 
 
 def cover_value(scholarship: Scholarship) -> float:
