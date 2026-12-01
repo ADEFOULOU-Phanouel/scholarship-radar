@@ -6,7 +6,7 @@
 
 **EN** · Web platform that tracks **scholarships**, **certifications** (free or paid) and **paid opportunities** across every field of study. Each offer gets a **0–100 relevance score**, broken down criterion by criterion.
 
-> Statut : en construction — lot 1 (version minimale) en cours. Voir la [feuille de route](docs/ROADMAP.md).
+> Statut : en construction — lot 1 en cours. Déjà prêts et testés : le score de pertinence, l'API du module Bourses et le schéma de base de données avec ses règles d'accès. Voir la [feuille de route](docs/ROADMAP.md).
 
 ## Fonctionnalités prévues
 
@@ -27,10 +27,23 @@ Le cahier des charges complet est résumé dans [docs/cahier-des-charges.md](doc
 ```
 frontend/   Next.js (TypeScript) — site web installable (PWA)
 backend/    FastAPI (Python) — API, score de pertinence, collecte et IA
-docs/       Cahier des charges, feuille de route
+supabase/   Migrations SQL (PostgreSQL) et tests des règles d'accès
+docs/       Cahier des charges, feuille de route, audits
 ```
 
-Base de données, comptes et stockage : Supabase (PostgreSQL), prévu au lot 1.
+Base de données, comptes et stockage : Supabase (PostgreSQL). Le schéma du module Bourses (`supabase/migrations/0001_scholarships.sql`) protège chaque table par des règles d'accès : un étudiant ne voit que ses candidatures et ses documents, un contributeur propose des fiches, seul l'administrateur publie, et aucune fiche n'est publiée sans lien officiel ni date de vérification.
+
+## API du module Bourses
+
+| Route | Rôle |
+| --- | --- |
+| `POST /api/scholarships/search` | Recherche, filtres (pays, niveau, domaine, type de bourse, langue, montant, date limite, « ouverte à ma nationalité »), tri (date limite, montant, score) et score de chaque fiche pour le profil envoyé |
+| `GET /api/scholarships/{id}` | Fiche détaillée, avec l'indicateur « à revérifier » après 30 jours |
+| `GET /api/scholarships/{id}/reminders?timezone=…` | Dates des rappels J-30, J-7 et J-1 dans le fuseau de l'étudiant |
+| `GET /api/scholarships/{id}/calendar.ics` | Export de la date limite vers Google Agenda ou un autre calendrier |
+| `POST /api/score` | Calcul direct du score à partir des sous-scores |
+
+Version 0.1 : l'API lit 8 fiches **fictives** de démonstration (`backend/app/scholarships/sample_data.json`, marquées `is_sample`, liens vers example.org). La lecture dans Supabase est la prochaine étape.
 
 ## Score de pertinence
 
@@ -42,7 +55,9 @@ Base de données, comptes et stockage : Supabase (PostgreSQL), prévu au lot 1.
 | Valeur | 15 | 20 | 20 |
 | Faisabilité | 10 | 15 | 10 |
 
-Une condition éliminatoire non remplie (nationalité exclue, pays refusé) donne toujours 0. Code : [`backend/app/scoring.py`](backend/app/scoring.py).
+Une condition éliminatoire non remplie (nationalité exclue, niveau non proposé, date limite passée) donne toujours 0. Code : [`backend/app/scoring.py`](backend/app/scoring.py) et [`backend/app/scholarships/eligibility.py`](backend/app/scholarships/eligibility.py).
+
+Le score a été audité : aucun écart entre types de bourses ni entre domaines d'études ; deux limites connues (langue d'enseignement, bourses « tous domaines ») sont décrites dans [docs/score-audit.md](docs/score-audit.md).
 
 ## Démarrer en local
 
@@ -74,11 +89,16 @@ npm run dev
 ## Tests
 
 ```bash
-cd backend && pytest        # API et score de pertinence
-cd frontend && npm run lint && npm run typecheck && npm run build
+cd backend && pytest                          # 59 tests : score, recherche, rappels, calendrier
+cd frontend && npm run lint && npm run build && npm run typecheck
+
+# Base de données (PostgreSQL 16 local)
+psql -f supabase/tests/auth_stub.sql
+psql -f supabase/migrations/0001_scholarships.sql
+psql -f supabase/tests/rls_test.sql           # règles d'accès par rôle
 ```
 
-Les mêmes vérifications tournent sur GitHub Actions à chaque envoi de code.
+Les mêmes vérifications tournent sur GitHub Actions à chaque envoi de code. Les prompts utilisés pour vérifier chaque module sont adaptés de deux fiches de méthode (application web et modèle d'IA).
 
 ## Auteur
 

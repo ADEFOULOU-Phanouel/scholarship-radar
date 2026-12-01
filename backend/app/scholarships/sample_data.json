@@ -1,0 +1,282 @@
+[
+  {
+    "id": "20000000-0000-0000-0000-000000000001",
+    "name": "Bourse exemple de master en science des données",
+    "provider": "Ministère exemple de l'Enseignement supérieur",
+    "provider_kind": "government",
+    "host_countries": [
+      "FR"
+    ],
+    "levels": [
+      "master"
+    ],
+    "domains": [
+      "informatique-ia"
+    ],
+    "scholarship_type": "excellence",
+    "amount": 1181,
+    "currency": "EUR",
+    "covers": [
+      "stipend",
+      "travel",
+      "insurance"
+    ],
+    "teaching_languages": [
+      "fr",
+      "en"
+    ],
+    "excluded_nationalities": [],
+    "required_documents": [
+      "CV",
+      "Relevés de notes",
+      "Lettre de motivation"
+    ],
+    "deadline": "2027-01-08T23:59:00+01:00",
+    "deadline_timezone": "Europe/Paris",
+    "official_url": "https://example.org/bourses/master-donnees",
+    "verified_at": "2026-11-25T10:00:00+00:00",
+    "summary": "Fiche fictive de démonstration : allocation mensuelle, billet d'avion et assurance pour un master en France.",
+    "status": "published",
+    "is_sample": true
+  },
+  {
+    "id": "20000000-0000-0000-0000-000000000002",
+    "name": "Bourse exemple sur critères sociaux en agronomie",
+    "provider": "Fondation exemple pour l'agriculture",
+    "provider_kind": "foundation",
+    "host_countries": [
+      "SN",
+      "CI"
+    ],
+    "levels": [
+      "licence_3",
+      "master"
+    ],
+    "domains": [
+      "agronomie"
+    ],
+    "scholarship_type": "need_based",
+    "amount": 600000,
+    "currency": "XOF",
+    "covers": [
+      "tuition",
+      "stipend"
+    ],
+    "teaching_languages": [
+      "fr"
+    ],
+    "eligible_nationalities": [
+      "BJ",
+      "SN",
+      "CI",
+      "TG",
+      "BF",
+      "ML",
+      "NE"
+    ],
+    "required_documents": [
+      "Justificatif de revenus",
+      "Relevés de notes"
+    ],
+    "deadline": "2027-02-15T18:00:00+00:00",
+    "deadline_timezone": "Africa/Dakar",
+    "official_url": "https://example.org/bourses/agronomie-sociale",
+    "verified_at": "2026-11-20T09:00:00+00:00",
+    "summary": "Fiche fictive de démonstration : frais de scolarité et allocation pour des étudiants d'Afrique de l'Ouest.",
+    "status": "published",
+    "is_sample": true
+  },
+  {
+    "id": "20000000-0000-0000-0000-000000000003",
+    "name": "Exonération exemple des frais de scolarité, tous domaines",
+    "provider": "Université exemple de Montréal",
+    "provider_kind": "university",
+    "host_countries": [
+      "CA"
+    ],
+    "levels": [
+      "licence_1",
+      "licence_2",
+      "licence_3",
+      "master"
+    ],
+    "domains": [],
+    "scholarship_type": "partial",
+    "covers": [
+      "tuition"
+    ],
+    "teaching_languages": [
+      "fr"
+    ],
+    "required_documents": [
+      "Formulaire d'admission"
+    ],
+    "deadline": "2027-03-01T23:59:00-05:00",
+    "deadline_timezone": "America/Toronto",
+    "official_url": "https://example.org/bourses/exoneration",
+    "verified_at": "2026-10-15T12:00:00+00:00",
+    "summary": "Fiche fictive de démonstration : exonération partielle des frais de scolarité, toutes filières.",
+    "status": "published",
+    "is_sample": true
+  },
+  {
+    "id": "20000000-0000-0000-0000-000000000004",
+    "name": "Aide exemple à la mobilité en robotique",
+    "provider": "Programme exemple de mobilité européenne",
+    "provider_kind": "international_org",
+    "host_countries": [
+      "DE",
+      "IT",
+      "ES"
+    ],
+    "levels": [
+      "master"
+    ],
+    "domains": [
+      "informatique-ia",
+      "ingenierie"
+    ],
+    "scholarship_type": "mobility",
+    "amount": 1400,
+    "currency": "EUR",
+    "covers": [
+      "tuition",
+      "stipend",
+      "travel",
+      "insurance",
+      "housing"
+    ],
+    "teaching_languages": [
+      "en"
+    ],
+    "required_documents": [
+      "CV",
+      "Deux lettres de recommandation",
+      "Test d'anglais"
+    ],
+    "deadline": "2027-01-20T12:00:00+01:00",
+    "deadline_timezone": "Europe/Brussels",
+    "official_url": "https://example.org/bourses/mobilite-robotique",
+    "verified_at": "2026-11-28T08:00:00+00:00",
+    "summary": "Fiche fictive de démonstration : master conjoint dans trois pays, couverture complète.",
+    "status": "published",
+    "is_sample": true
+  },
+  {
+    "id": "20000000-0000-0000-0000-000000000005",
+    "name": "Poste exemple d'assistant de recherche en santé publique",
+    "provider": "Université exemple de Lausanne",
+    "provider_kind": "university",
+    "host_countries": [
+      "CH"
+    ],
+    "levels": [
+      "master",
+      "integrated_master_phd"
+    ],
+    "domains": [
+      "sante"
+    ],
+    "scholarship_type": "assistantship",
+    "amount": 2500,
+    "currency": "CHF",
+    "covers": [
+      "tuition",
+      "stipend"
+    ],
+    "teaching_languages": [
+      "fr",
+      "en"
+    ],
+    "excluded_nationalities": [
+      "BJ"
+    ],
+    "required_documents": [
+      "CV",
+      "Projet de recherche"
+    ],
+    "deadline": "2027-02-01T23:59:00+01:00",
+    "deadline_timezone": "Europe/Zurich",
+    "official_url": "https://example.org/bourses/assistanat-sante",
+    "verified_at": "2026-11-10T08:00:00+00:00",
+    "summary": "Fiche fictive de démonstration, réservée à certaines nationalités pour tester le filtre.",
+    "status": "published",
+    "is_sample": true
+  },
+  {
+    "id": "20000000-0000-0000-0000-000000000006",
+    "name": "Bourse exemple déjà close en lettres",
+    "provider": "Ministère exemple de la Culture",
+    "provider_kind": "government",
+    "host_countries": [
+      "BE"
+    ],
+    "levels": [
+      "licence_3"
+    ],
+    "domains": [
+      "lettres-langues"
+    ],
+    "scholarship_type": "excellence",
+    "covers": [
+      "stipend"
+    ],
+    "teaching_languages": [
+      "fr"
+    ],
+    "deadline": "2026-11-15T23:59:00+01:00",
+    "deadline_timezone": "Europe/Brussels",
+    "official_url": "https://example.org/bourses/lettres-close",
+    "verified_at": "2026-09-01T08:00:00+00:00",
+    "summary": "Fiche fictive de démonstration : date limite passée.",
+    "status": "published",
+    "is_sample": true
+  },
+  {
+    "id": "20000000-0000-0000-0000-000000000007",
+    "name": "Brouillon exemple non publié",
+    "provider": "Contributeur exemple",
+    "provider_kind": "other",
+    "levels": [
+      "master"
+    ],
+    "scholarship_type": "other",
+    "status": "draft",
+    "is_sample": true
+  },
+  {
+    "id": "20000000-0000-0000-0000-000000000008",
+    "name": "Bourse exemple d'entreprise en gestion",
+    "provider": "Entreprise exemple",
+    "provider_kind": "company",
+    "host_countries": [
+      "MA"
+    ],
+    "levels": [
+      "licence_2",
+      "licence_3"
+    ],
+    "domains": [
+      "economie-gestion"
+    ],
+    "scholarship_type": "partial",
+    "amount": 3000,
+    "currency": "USD",
+    "covers": [
+      "tuition"
+    ],
+    "teaching_languages": [
+      "fr"
+    ],
+    "required_documents": [
+      "CV"
+    ],
+    "deadline": "2027-04-30T23:59:00+00:00",
+    "deadline_timezone": "Africa/Casablanca",
+    "official_url": "https://example.org/bourses/gestion-entreprise",
+    "verified_at": "2026-11-30T08:00:00+00:00",
+    "summary": "Fiche fictive de démonstration : frais de scolarité partiels.",
+    "status": "published",
+    "is_sample": true
+  }
+]

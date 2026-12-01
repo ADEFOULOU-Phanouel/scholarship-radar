@@ -81,3 +81,36 @@ def test_cost_value():
     assert cost_value(0) == 1.0
     assert cost_value(150) == 0.5
     assert cost_value(500) == 0.0
+
+
+def test_score_rounds_half_up():
+    # 35 * 0.5 + 25 * 0.6 + 15 * 0.8 + 15 * 0.0 + 10 * 0.0 = 17.5 + 15 + 12 = 44.5
+    subscores = {
+        Criterion.ACCESSIBILITY: 0.5,
+        Criterion.PROFILE_FIT: 0.6,
+        Criterion.RECOGNITION: 0.8,
+    }
+    assert relevance_score(OfferKind.SCHOLARSHIP, subscores).score == 45
+
+
+@pytest.mark.parametrize("bad", [float("nan"), -0.1, True, "0.5", None])
+def test_invalid_subscores_are_rejected(bad):
+    with pytest.raises(ValueError):
+        relevance_score(OfferKind.SCHOLARSHIP, {Criterion.VALUE: bad})
+
+
+def test_eliminatory_failure_wins_even_with_invalid_subscores():
+    result = relevance_score(
+        OfferKind.OPPORTUNITY, {Criterion.VALUE: 5.0}, eliminatory_failures=["Pays refusé"]
+    )
+    assert result.score == 0
+
+
+def test_cost_value_rejects_negative_cost():
+    with pytest.raises(ValueError):
+        cost_value(-10)
+
+
+def test_deadline_feasibility_rejects_non_positive_window():
+    with pytest.raises(ValueError):
+        deadline_feasibility(date(2027, 1, 1), today=date(2026, 12, 1), comfortable_days=0)

@@ -33,3 +33,19 @@ def test_score_endpoint_not_accessible():
     )
     assert response.json()["score"] == 0
     assert response.json()["accessible"] is False
+
+
+def test_score_endpoint_rejects_out_of_range_subscore():
+    response = client.post("/api/score", json={"kind": "scholarship", "subscores": {"value": 1.5}})
+    assert response.status_code == 422
+
+
+def test_score_endpoint_rejects_boolean_subscore():
+    response = client.post("/api/score", json={"kind": "scholarship", "subscores": {"value": True}})
+    assert response.status_code == 422
+
+
+def test_score_endpoint_rejects_unknown_kind_and_criterion():
+    assert client.post("/api/score", json={"kind": "bourse"}).status_code == 422
+    response = client.post("/api/score", json={"kind": "scholarship", "subscores": {"foo": 1}})
+    assert response.status_code == 422

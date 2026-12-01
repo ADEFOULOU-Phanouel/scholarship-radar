@@ -1,14 +1,19 @@
+from typing import Annotated
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictFloat
 
+from app.scholarships.routes import router as scholarships_router
 from app.scoring import Criterion, OfferKind, relevance_score
 
 app = FastAPI(
     title="Scholarship Radar API",
     description="Scholarships, certifications and paid opportunities, with a relevance score.",
-    version="0.0.1",
+    version="0.1.0",
 )
+
+app.include_router(scholarships_router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -18,9 +23,12 @@ app.add_middleware(
 )
 
 
+Subscore = Annotated[StrictFloat | Annotated[int, Field(strict=True)], Field(ge=0, le=1)]
+
+
 class ScoreRequest(BaseModel):
     kind: OfferKind
-    subscores: dict[Criterion, float] = Field(default_factory=dict)
+    subscores: dict[Criterion, Subscore] = Field(default_factory=dict)
     eliminatory_failures: list[str] = Field(default_factory=list)
 
 

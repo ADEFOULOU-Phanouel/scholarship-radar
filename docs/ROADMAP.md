@@ -7,16 +7,21 @@ Chaque lot se termine par une version publiée (`v0.1` à `v0.4`). Les référen
 - [ ] Maquettes et charte graphique
 - [ ] Page d'accueil, accueil du nouvel inscrit en 3 étapes, tableau de bord, page Explorer (F25 à F29)
 - [ ] Comptes étudiants, profil avec choix des domaines d'études
-- [ ] Fiches bourses saisies à la main, recherche, filtres, tri (F01 à F03, F09)
+- [x] Schéma de base de données du module Bourses, règles d'accès par rôle et tests (F01, F06, F09, F10)
+- [x] API de recherche, filtres, tri et validation des fiches, sur données fictives (F01 à F03, F09)
+- [ ] Lecture et écriture des fiches dans Supabase
 - [x] Score de pertinence : calcul et tests (F42, `backend/app/scoring.py`)
-- [ ] Score de pertinence affiché sur les fiches de bourses
-- [ ] Rappels par e-mail J-30, J-7, J-1 (F05)
+- [x] Score de pertinence calculé pour chaque bourse selon le profil, audité (docs/score-audit.md)
+- [ ] Score de pertinence affiché sur les fiches dans le site
+- [x] Calcul des rappels J-30, J-7, J-1 dans le fuseau de l'étudiant (F05)
+- [ ] Envoi des rappels par e-mail (F05)
 - [ ] Formulaires de préférences par module (F36)
 - [ ] 50 premières fiches, test par un premier groupe d'étudiants
 
 ## Lot 2 · Suivi et calendrier — 4 au 31 janv. 2027 (`v0.2`)
 
-- [ ] Suivi des candidatures, calendrier et export .ics, espace documents (F06, F07, F10)
+- [x] Export .ics de la date limite avec alarmes (F07)
+- [ ] Suivi des candidatures et espace documents dans le site (F06, F10)
 - [ ] Modules certifications et opportunités rémunérées en saisie manuelle (F14 à F17, F19 à F21, F24)
 - [ ] Favoris, comparateur, suivi visuel, partage, confort (F30 à F32, F35)
 - [ ] Quiz d'orientation (F37)

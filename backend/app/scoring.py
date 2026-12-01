@@ -10,8 +10,10 @@ residence refused, ...) always scores 0 and is flagged as not accessible.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 from enum import StrEnum
 
 
@@ -83,11 +85,25 @@ def relevance_score(
     breakdown: dict[Criterion, float] = {}
     for criterion, weight in weights.items():
         value = subscores.get(criterion, 0.0)
-        if not 0.0 <= value <= 1.0:
-            raise ValueError(f"{criterion.value} must be between 0 and 1, got {value}")
-        breakdown[criterion] = round(weight * value, 2)
+        _check_subscore(criterion, value)
+        breakdown[criterion] = round(weight * float(value), 2)
 
-    return ScoreResult(score=round(sum(breakdown.values())), accessible=True, breakdown=breakdown)
+    return ScoreResult(
+        score=_round_half_up(sum(breakdown.values())), accessible=True, breakdown=breakdown
+    )
+
+
+def _check_subscore(criterion: Criterion, value: object) -> None:
+    # bool is a subclass of int: reject it explicitly, True must not count as 1.
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        raise ValueError(f"{criterion.value} must be a number, got {value!r}")
+    if math.isnan(value) or not 0.0 <= value <= 1.0:
+        raise ValueError(f"{criterion.value} must be between 0 and 1, got {value}")
+
+
+def _round_half_up(value: float) -> int:
+    # Python's round() rounds halves to even (84.5 -> 84); scores round halves up.
+    return int(Decimal(str(value)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
 def deadline_feasibility(deadline: date, today: date, comfortable_days: int = 60) -> float:
@@ -95,6 +111,8 @@ def deadline_feasibility(deadline: date, today: date, comfortable_days: int = 60
 
     1 at ``comfortable_days`` or more, 0 once the deadline is reached.
     """
+    if comfortable_days <= 0:
+        raise ValueError("comfortable_days must be positive")
     days_left = (deadline - today).days
     if days_left <= 0:
         return 0.0
@@ -103,6 +121,8 @@ def deadline_feasibility(deadline: date, today: date, comfortable_days: int = 60
 
 def cost_value(cost_eur: float, max_cost_eur: float = 300.0) -> float:
     """Sub-score for a certification cost: free = 1, ``max_cost_eur`` or more = 0."""
-    if cost_eur <= 0:
+    if cost_eur < 0 or max_cost_eur <= 0:
+        raise ValueError("cost_eur must be >= 0 and max_cost_eur > 0")
+    if cost_eur == 0:
         return 1.0
     return max(0.0, 1.0 - cost_eur / max_cost_eur)
