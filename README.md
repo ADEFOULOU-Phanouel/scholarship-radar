@@ -6,7 +6,7 @@
 
 **EN** · Web platform that tracks **scholarships**, **certifications** (free or paid) and **paid opportunities** across every field of study. Each offer gets a **0–100 relevance score**, broken down criterion by criterion.
 
-> Statut : en construction — lot 1 en cours. Déjà prêts et testés : le score de pertinence, l'API du module Bourses et le schéma de base de données avec ses règles d'accès. Voir la [feuille de route](docs/ROADMAP.md).
+> Statut : en construction — lot 1 en cours. Déjà prêts et testés : le score de pertinence, l'API du module Bourses, le schéma de base de données avec ses règles d'accès et la page Explorer du site. Voir la [feuille de route](docs/ROADMAP.md).
 
 ## Fonctionnalités prévues
 
@@ -68,7 +68,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-- Site : http://localhost:3000
+- Site : http://localhost:3000 (page Explorer : http://localhost:3000/explorer)
 - API : http://localhost:8000/docs
 
 Sans Docker :

@@ -49,3 +49,25 @@ def test_score_endpoint_rejects_unknown_kind_and_criterion():
     assert client.post("/api/score", json={"kind": "bourse"}).status_code == 422
     response = client.post("/api/score", json={"kind": "scholarship", "subscores": {"foo": 1}})
     assert response.status_code == 422
+
+
+def test_allowed_origins_from_environment(monkeypatch):
+    from app.main import allowed_origins
+
+    monkeypatch.setenv("ALLOWED_ORIGINS", "https://a.example, https://b.example/ ,")
+    assert allowed_origins() == ["https://a.example", "https://b.example"]
+    monkeypatch.delenv("ALLOWED_ORIGINS")
+    assert allowed_origins() == ["http://localhost:3000"]
+
+
+def test_cors_allows_local_frontend():
+    response = client.options(
+        "/api/scholarships/search",
+        headers={"Origin": "http://localhost:3000", "Access-Control-Request-Method": "POST"},
+    )
+    assert response.headers.get("access-control-allow-origin") == "http://localhost:3000"
+    refused = client.options(
+        "/api/scholarships/search",
+        headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "POST"},
+    )
+    assert "access-control-allow-origin" not in refused.headers

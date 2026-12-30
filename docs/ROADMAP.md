@@ -5,7 +5,8 @@ Chaque lot se termine par une version publiée (`v0.1` à `v0.4`). Les référen
 ## Lot 1 · Version minimale — 7 déc. 2026 au 3 janv. 2027 (`v0.1`)
 
 - [ ] Maquettes et charte graphique
-- [ ] Page d'accueil, accueil du nouvel inscrit en 3 étapes, tableau de bord, page Explorer (F25 à F29)
+- [x] Page Explorer branchée sur l'API : recherche, filtres, tri, score, états de chargement, d'erreur et vide (F28)
+- [ ] Accueil du nouvel inscrit en 3 étapes, tableau de bord, page de fiche détaillée (F26, F27, F29)
 - [ ] Comptes étudiants, profil avec choix des domaines d'études
 - [x] Schéma de base de données du module Bourses, règles d'accès par rôle et tests (F01, F06, F09, F10)
 - [x] API de recherche, filtres, tri et validation des fiches, sur données fictives (F01 à F03, F09)
