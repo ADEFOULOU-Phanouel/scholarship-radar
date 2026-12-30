@@ -187,8 +187,9 @@ export default function ExplorerView() {
           ))
         )}
         <p className="profile-note">
-          Scores calculés pour un profil de démonstration : nationalité béninoise, master visé, informatique et IA,
-          français.
+          Scores calculés pour un profil de démonstration : nationalité béninoise, licence de 3 ans, master visé,
+          informatique et IA, français. Dates vérifiées sur les sites officiels ; confirmez toujours avant de
+          candidater.
         </p>
       </section>
     </>

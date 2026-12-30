@@ -6,6 +6,8 @@ import unicodedata
 from datetime import datetime
 
 from app.scholarships.eligibility import (
+    call_status,
+    condition_checks,
     nationality_allowed,
     needs_reverification,
     score_scholarship,
@@ -94,10 +96,14 @@ def search(
                 accessible=r.accessible,
                 breakdown={c.value: v for c, v in r.breakdown.items()},
                 reasons=r.reasons,
+                checks=condition_checks(s, profile, now),
             )
         results.append(
             ScholarshipResult(
-                scholarship=s, score=score, needs_reverification=needs_reverification(s, now)
+                scholarship=s,
+                score=score,
+                needs_reverification=needs_reverification(s, now),
+                call_status=call_status(s, now),
             )
         )
 

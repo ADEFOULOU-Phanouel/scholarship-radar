@@ -35,11 +35,17 @@ export const COUNTRY_NAMES: Record<string, string> = {
   CH: "Suisse",
   CI: "Côte d'Ivoire",
   DE: "Allemagne",
+  EE: "Estonie",
   ES: "Espagne",
+  FI: "Finlande",
   FR: "France",
   IT: "Italie",
   MA: "Maroc",
+  PT: "Portugal",
+  RW: "Rwanda",
   SN: "Sénégal",
+  TR: "Türkiye",
+  ZA: "Afrique du Sud",
 };
 
 export function countryList(codes: string[]): string {
@@ -93,4 +99,27 @@ export function shortDate(iso: string, timeZone = "Africa/Porto-Novo"): string {
     .reduce<Record<string, string>>((acc, p) => ({ ...acc, [p.type]: p.value }), {});
   const day = Number(parts.day);
   return `${day === 1 ? "1er" : day} ${MONTHS[Number(parts.month) - 1]} ${parts.year}`;
+}
+
+/** "4 janv." for a date-only value such as opens_at ("2027-01-04"). */
+export function dayMonth(isoDate: string): string {
+  const [, month, day] = isoDate.slice(0, 10).split("-").map(Number);
+  return `${day === 1 ? "1er" : day} ${MONTHS[month - 1]}`;
+}
+
+const PERIOD_SUFFIX = { month: "/mois", year: "/an", total: " au total" } as const;
+
+/** "1 400 €/mois" — null when the amount is not published. */
+export function amountLabel(
+  amount: number | null,
+  currency: string | null,
+  period: "month" | "year" | "total" | null,
+): string | null {
+  if (amount === null || currency === null) return null;
+  const money = new Intl.NumberFormat("fr-FR", {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 0,
+  }).format(amount);
+  return period ? `${money}${PERIOD_SUFFIX[period]}` : money;
 }

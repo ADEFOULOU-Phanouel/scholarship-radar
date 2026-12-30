@@ -1,0 +1,345 @@
+[
+  {
+    "id": "30000000-0000-0000-0000-000000000001",
+    "name": "France Excellence Eiffel (master)",
+    "provider": "Ministère de l'Europe et des Affaires étrangères, géré par Campus France",
+    "provider_kind": "government",
+    "host_countries": [
+      "FR"
+    ],
+    "levels": [
+      "master"
+    ],
+    "domains": [],
+    "scholarship_type": "excellence",
+    "amount": 1200,
+    "currency": "EUR",
+    "amount_period": "month",
+    "covers": [
+      "stipend",
+      "travel",
+      "insurance"
+    ],
+    "teaching_languages": [
+      "fr",
+      "en"
+    ],
+    "max_age": 29,
+    "required_documents": [
+      "Dossier déposé par l'établissement français qui vous admet"
+    ],
+    "opens_at": "2026-10-02",
+    "deadline": "2027-01-06T23:59:00+01:00",
+    "deadline_kind": "institution",
+    "deadline_timezone": "Europe/Paris",
+    "official_url": "https://www.campusfrance.org/fr/le-programme-de-bourses-france-excellence-eiffel",
+    "verified_at": "2026-12-30T13:45:00+00:00",
+    "summary": "Seuls les établissements français déposent les candidatures : le 6 janvier 2027 est leur date limite, la vôtre est fixée plus tôt par l'établissement. 29 ans maximum pour le master (date de référence non précisée). Frais de scolarité non couverts. Résultats la semaine du 12 avril 2027.",
+    "status": "published"
+  },
+  {
+    "id": "30000000-0000-0000-0000-000000000002",
+    "name": "DEAI – Erasmus Mundus en ingénierie des données et intelligence artificielle",
+    "provider": "Consortium DEAI, coordonné par l'Université libre de Bruxelles",
+    "provider_kind": "university",
+    "host_countries": [
+      "BE"
+    ],
+    "levels": [
+      "master"
+    ],
+    "domains": [
+      "informatique-ia"
+    ],
+    "scholarship_type": "excellence",
+    "amount": 1400,
+    "currency": "EUR",
+    "amount_period": "month",
+    "covers": [
+      "tuition",
+      "stipend",
+      "insurance"
+    ],
+    "teaching_languages": [
+      "en"
+    ],
+    "min_prior_degree_years": 3,
+    "language_requirements": [
+      {
+        "language": "en",
+        "min_level": "B2",
+        "accepted_tests": [
+          "IELTS Academic 5.5",
+          "TOEFL iBT 72"
+        ]
+      }
+    ],
+    "required_documents": [
+      "Licence de 180 ECTS d'une université reconnue",
+      "Preuve d'anglais niveau B2",
+      "Lettres de recommandation, déposées avant le 25 janvier 2027"
+    ],
+    "opens_at": "2026-10-20",
+    "deadline": "2027-01-18T11:00:00+00:00",
+    "deadline_timezone": "UTC",
+    "official_url": "https://deai.ulb.be/home/students/admission/",
+    "verified_at": "2026-12-30T13:45:00+00:00",
+    "summary": "Date stricte : 18 janvier 2027 à 11 h UTC. Bourse Erasmus Mundus : frais de participation et 1 400 € par mois (règle de la Commission européenne). Liste complète des pièces dans le manuel de candidature DEAI.",
+    "status": "published"
+  },
+  {
+    "id": "30000000-0000-0000-0000-000000000003",
+    "name": "Mastercard Foundation Scholars Program à CMU-Africa",
+    "provider": "Carnegie Mellon University Africa et Fondation Mastercard",
+    "provider_kind": "foundation",
+    "host_countries": [
+      "RW"
+    ],
+    "levels": [
+      "master"
+    ],
+    "domains": [
+      "informatique-ia"
+    ],
+    "scholarship_type": "need_based",
+    "covers": [
+      "tuition"
+    ],
+    "teaching_languages": [
+      "en"
+    ],
+    "required_documents": [
+      "Admission en MSIT, MS ECE ou MS EAI",
+      "Score DET, IELTS ou TOEFL valide (obligatoire après la date anticipée)"
+    ],
+    "opens_at": "2026-10-01",
+    "deadline": "2027-01-15T23:59:00+02:00",
+    "deadline_timezone": "Africa/Kigali",
+    "early_deadline": "2026-12-15T23:59:00+02:00",
+    "early_deadline_label": "Date anticipée : test Duolingo English payé par CMU-Africa",
+    "official_url": "https://www.africa.engineering.cmu.edu/admissions/how-to-apply/index.html",
+    "verified_at": "2026-12-30T13:45:00+00:00",
+    "summary": "Pour des jeunes talentueux, engagés, qui font face à de fortes barrières sociales et économiques. Totalité des frais de scolarité et accompagnement. La page officielle affiche les dates sans année.",
+    "status": "published"
+  },
+  {
+    "id": "30000000-0000-0000-0000-000000000004",
+    "name": "AISS – Erasmus Mundus Intelligence artificielle pour des sociétés durables",
+    "provider": "Université de Tallinn, Université de Tampere et Université Lusófona",
+    "provider_kind": "university",
+    "host_countries": [
+      "EE",
+      "FI",
+      "PT"
+    ],
+    "levels": [
+      "master"
+    ],
+    "domains": [
+      "informatique-ia"
+    ],
+    "scholarship_type": "excellence",
+    "amount": 1400,
+    "currency": "EUR",
+    "amount_period": "month",
+    "covers": [
+      "tuition",
+      "stipend",
+      "insurance"
+    ],
+    "teaching_languages": [
+      "en"
+    ],
+    "opens_at": "2026-12-02",
+    "deadline": "2027-02-02T23:59:00+02:00",
+    "deadline_timezone": "Europe/Tallinn",
+    "early_deadline": "2027-01-15T23:59:00+02:00",
+    "early_deadline_label": "Dépôt conseillé pour recevoir un retour sur le dossier",
+    "official_url": "https://aissprogram.eu/",
+    "verified_at": "2026-12-30T13:45:00+00:00",
+    "summary": "Clôture le 2 février 2027 (heure non précisée : ne pas attendre le dernier soir). Entretiens du 15 au 25 mars, décisions mi-avril 2027. Bourse Erasmus Mundus : 1 400 € par mois.",
+    "status": "published"
+  },
+  {
+    "id": "30000000-0000-0000-0000-000000000005",
+    "name": "AI for Science – Google DeepMind Scholars à AIMS",
+    "provider": "AIMS Afrique du Sud et Google DeepMind",
+    "provider_kind": "university",
+    "host_countries": [
+      "ZA"
+    ],
+    "levels": [
+      "master"
+    ],
+    "domains": [
+      "informatique-ia",
+      "mathematiques"
+    ],
+    "scholarship_type": "excellence",
+    "covers": [
+      "tuition"
+    ],
+    "teaching_languages": [
+      "en"
+    ],
+    "eligible_nationalities": [
+      "DZ",
+      "AO",
+      "BJ",
+      "BW",
+      "BF",
+      "BI",
+      "CV",
+      "CM",
+      "CF",
+      "TD",
+      "KM",
+      "CG",
+      "CD",
+      "CI",
+      "DJ",
+      "EG",
+      "GQ",
+      "ER",
+      "SZ",
+      "ET",
+      "GA",
+      "GM",
+      "GH",
+      "GN",
+      "GW",
+      "KE",
+      "LS",
+      "LR",
+      "LY",
+      "MG",
+      "MW",
+      "ML",
+      "MR",
+      "MU",
+      "MA",
+      "MZ",
+      "NA",
+      "NE",
+      "NG",
+      "RW",
+      "ST",
+      "SN",
+      "SC",
+      "SL",
+      "SO",
+      "ZA",
+      "SS",
+      "SD",
+      "TZ",
+      "TG",
+      "TN",
+      "UG",
+      "ZM",
+      "ZW"
+    ],
+    "eligible_residence_countries": [
+      "DZ",
+      "AO",
+      "BJ",
+      "BW",
+      "BF",
+      "BI",
+      "CV",
+      "CM",
+      "CF",
+      "TD",
+      "KM",
+      "CG",
+      "CD",
+      "CI",
+      "DJ",
+      "EG",
+      "GQ",
+      "ER",
+      "SZ",
+      "ET",
+      "GA",
+      "GM",
+      "GH",
+      "GN",
+      "GW",
+      "KE",
+      "LS",
+      "LR",
+      "LY",
+      "MG",
+      "MW",
+      "ML",
+      "MR",
+      "MU",
+      "MA",
+      "MZ",
+      "NA",
+      "NE",
+      "NG",
+      "RW",
+      "ST",
+      "SN",
+      "SC",
+      "SL",
+      "SO",
+      "ZA",
+      "SS",
+      "SD",
+      "TZ",
+      "TG",
+      "TN",
+      "UG",
+      "ZM",
+      "ZW"
+    ],
+    "min_prior_degree_years": 4,
+    "required_documents": [
+      "CV",
+      "Lettre de motivation d'environ 500 mots",
+      "Relevés de notes",
+      "Exemples de travaux en sciences mathématiques",
+      "Problème de programmation"
+    ],
+    "opens_at": "2027-01-04",
+    "deadline": "2027-03-08T23:59:00+02:00",
+    "deadline_timezone": "Africa/Johannesburg",
+    "official_url": "https://ai.aims.ac.za/apply",
+    "verified_at": "2026-12-30T13:45:00+00:00",
+    "summary": "Citoyens d'un pays africain résidant en Afrique (sauf déplacés par la guerre). Licence de 4 ans, ou de 3 ans plus une année « honours », obtenue avant août 2027. Bourse complète avec matériel et calcul. Entretiens en mai 2027.",
+    "status": "published"
+  },
+  {
+    "id": "30000000-0000-0000-0000-000000000006",
+    "name": "Türkiye Bursları (master)",
+    "provider": "Gouvernement de Türkiye – YTB",
+    "provider_kind": "government",
+    "host_countries": [
+      "TR"
+    ],
+    "levels": [
+      "master"
+    ],
+    "domains": [],
+    "scholarship_type": "excellence",
+    "covers": [
+      "tuition",
+      "stipend",
+      "housing",
+      "insurance"
+    ],
+    "teaching_languages": [
+      "tr",
+      "en"
+    ],
+    "opens_at": "2027-01-10",
+    "deadline": "2027-02-20T23:59:00+03:00",
+    "deadline_timezone": "Europe/Istanbul",
+    "dates_confirmed": false,
+    "official_url": "https://www.turkiyeburslari.gov.tr/calendar",
+    "verified_at": "2026-12-30T13:45:00+00:00",
+    "summary": "Le calendrier officiel annonce chaque année des candidatures du 10 janvier au 20 février ; l'appel 2027 n'est pas encore publié. Frais de scolarité, allocation, logement et assurance santé.",
+    "status": "published"
+  }
+]

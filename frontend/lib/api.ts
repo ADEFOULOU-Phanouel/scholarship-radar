@@ -14,6 +14,21 @@ export type ScholarshipType =
 
 export type Cover = "tuition" | "stipend" | "travel" | "insurance" | "housing";
 
+export type CefrLevel = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
+
+export type CallStatus = "open" | "upcoming" | "expected" | "closed";
+
+export interface LanguageRequirement {
+  language: string;
+  min_level: CefrLevel;
+  accepted_tests: string[];
+}
+
+export interface ConditionCheck {
+  label: string;
+  status: "met" | "not_met" | "unknown";
+}
+
 export interface Scholarship {
   id: string;
   name: string;
@@ -25,13 +40,26 @@ export interface Scholarship {
   scholarship_type: ScholarshipType;
   amount: number | null;
   currency: string | null;
+  amount_period: "month" | "year" | "total" | null;
   covers: Cover[];
   teaching_languages: string[];
   eligible_nationalities: string[] | null;
   excluded_nationalities: string[];
+  eligible_residence_countries: string[] | null;
+  max_age: number | null;
+  min_prior_degree_years: number | null;
+  language_requirements: LanguageRequirement[];
   required_documents: string[];
+  /** Date only, "YYYY-MM-DD". */
+  opens_at: string | null;
   deadline: string | null;
+  /** "institution": the host institution's date; the student's own date is earlier. */
+  deadline_kind: "student" | "institution";
   deadline_timezone: string | null;
+  early_deadline: string | null;
+  early_deadline_label: string | null;
+  /** false: usual yearly dates, this edition is not announced yet. */
+  dates_confirmed: boolean;
   official_url: string | null;
   verified_at: string | null;
   summary: string | null;
@@ -43,12 +71,14 @@ export interface ScoreDetail {
   accessible: boolean;
   breakdown: Record<string, number>;
   reasons: string[];
+  checks: ConditionCheck[];
 }
 
 export interface ScholarshipResult {
   scholarship: Scholarship;
   score: ScoreDetail | null;
   needs_reverification: boolean;
+  call_status: CallStatus;
 }
 
 export interface StudentProfile {
@@ -57,6 +87,11 @@ export interface StudentProfile {
   target_levels?: StudyLevel[];
   domains?: string[];
   languages?: string[];
+  language_levels?: Record<string, CefrLevel>;
+  /** "YYYY-MM-DD" */
+  birth_date?: string;
+  /** Length in years of the degree held when the studies start (licence = 3). */
+  prior_degree_years?: number;
   timezone?: string;
 }
 

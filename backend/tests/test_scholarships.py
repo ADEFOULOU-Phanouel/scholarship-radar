@@ -1,6 +1,7 @@
-"""Tests of the scholarships module (F01–F09), against the fictional sample sheets."""
+"""Tests of the scholarships module (F01–F09), against the fictional sheets of tests/fixtures."""
 
 from datetime import UTC, datetime
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
@@ -14,9 +15,13 @@ from app.scholarships.eligibility import (
     score_scholarship,
 )
 from app.scholarships.models import Scholarship, StudentProfile
-from app.scholarships.routes import get_now
+from app.scholarships.repository import InMemoryRepository
+from app.scholarships.routes import get_now, get_repository
 
 NOW = datetime(2026, 12, 1, 12, 0, tzinfo=UTC)
+FIXTURES = InMemoryRepository.from_file(
+    Path(__file__).with_name("fixtures") / "sample_scholarships.json"
+)
 
 MASTER_DATA = "20000000-0000-0000-0000-000000000001"
 AGRONOMY_NEED_BASED = "20000000-0000-0000-0000-000000000002"
@@ -39,6 +44,7 @@ BENIN_MASTER_AI = {
 @pytest.fixture
 def client():
     app.dependency_overrides[get_now] = lambda: NOW
+    app.dependency_overrides[get_repository] = lambda: FIXTURES
     yield TestClient(app)
     app.dependency_overrides.clear()
 

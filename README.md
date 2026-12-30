@@ -43,7 +43,13 @@ Base de données, comptes et stockage : Supabase (PostgreSQL). Le schéma du mod
 | `GET /api/scholarships/{id}/calendar.ics` | Export de la date limite vers Google Agenda ou un autre calendrier |
 | `POST /api/score` | Calcul direct du score à partir des sous-scores |
 
-Version 0.1 : l'API lit 8 fiches **fictives** de démonstration (`backend/app/scholarships/sample_data.json`, marquées `is_sample`, liens vers example.org). La lecture dans Supabase est la prochaine étape.
+L'API sert de **vraies bourses** (`backend/app/scholarships/data/scholarships.json`), chacune vérifiée sur sa page officielle : lien `official_url` et date `verified_at` obligatoires. Les fiches fictives ne servent plus qu'aux tests (`backend/tests/fixtures/`). La lecture dans Supabase est la prochaine étape.
+
+Chaque fiche décrit ses dates et conditions avec précision :
+
+- **date limite** de l'étudiant ou de l'établissement (`deadline_kind`), date anticipée ou conseillée, date d'ouverture, et dates « habituelles » quand l'édition n'est pas encore annoncée (`dates_confirmed`) ;
+- **conditions vérifiées pour chaque profil** : nationalité, pays de résidence, niveau, domaine, durée du diplôme exigé, âge maximum, niveau de langue (CECRL) ; chacune est « remplie », « non remplie » ou « à vérifier » ;
+- **montant** avec sa période (par mois, par an, au total).
 
 ## Score de pertinence
 

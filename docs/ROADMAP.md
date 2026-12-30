@@ -9,11 +9,13 @@ Chaque lot se termine par une version publiée (`v0.1` à `v0.4`). Les référen
 - [ ] Accueil du nouvel inscrit en 3 étapes, tableau de bord, page de fiche détaillée (F26, F27, F29)
 - [ ] Comptes étudiants, profil avec choix des domaines d'études
 - [x] Schéma de base de données du module Bourses, règles d'accès par rôle et tests (F01, F06, F09, F10)
-- [x] API de recherche, filtres, tri et validation des fiches, sur données fictives (F01 à F03, F09)
+- [x] API de recherche, filtres, tri et validation des fiches (F01 à F03, F09)
+- [x] Dates et conditions précises : date établissement, date anticipée, ouverture, édition non annoncée, résidence, âge, diplôme, niveau de langue
+- [x] 6 vraies bourses de master en IA vérifiées sur les sites officiels (30 décembre 2026)
 - [ ] Lecture et écriture des fiches dans Supabase
 - [x] Score de pertinence : calcul et tests (F42, `backend/app/scoring.py`)
 - [x] Score de pertinence calculé pour chaque bourse selon le profil, audité (docs/score-audit.md)
-- [ ] Score de pertinence affiché sur les fiches dans le site
+- [x] Score de pertinence affiché sur les fiches dans le site
 - [x] Calcul des rappels J-30, J-7, J-1 dans le fuseau de l'étudiant (F05)
 - [ ] Envoi des rappels par e-mail (F05)
 - [ ] Formulaires de préférences par module (F36)

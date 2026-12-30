@@ -37,7 +37,8 @@
     "verified_at": "2026-11-25T10:00:00+00:00",
     "summary": "Fiche fictive de démonstration : allocation mensuelle, billet d'avion et assurance pour un master en France.",
     "status": "published",
-    "is_sample": true
+    "is_sample": true,
+    "amount_period": "month"
   },
   {
     "id": "20000000-0000-0000-0000-000000000002",
@@ -84,7 +85,8 @@
     "verified_at": "2026-11-20T09:00:00+00:00",
     "summary": "Fiche fictive de démonstration : frais de scolarité et allocation pour des étudiants d'Afrique de l'Ouest.",
     "status": "published",
-    "is_sample": true
+    "is_sample": true,
+    "amount_period": "month"
   },
   {
     "id": "20000000-0000-0000-0000-000000000003",
@@ -160,7 +162,8 @@
     "verified_at": "2026-11-28T08:00:00+00:00",
     "summary": "Fiche fictive de démonstration : master conjoint dans trois pays, couverture complète.",
     "status": "published",
-    "is_sample": true
+    "is_sample": true,
+    "amount_period": "month"
   },
   {
     "id": "20000000-0000-0000-0000-000000000005",
@@ -201,7 +204,8 @@
     "verified_at": "2026-11-10T08:00:00+00:00",
     "summary": "Fiche fictive de démonstration, réservée à certaines nationalités pour tester le filtre.",
     "status": "published",
-    "is_sample": true
+    "is_sample": true,
+    "amount_period": "month"
   },
   {
     "id": "20000000-0000-0000-0000-000000000006",
@@ -277,6 +281,7 @@
     "verified_at": "2026-11-30T08:00:00+00:00",
     "summary": "Fiche fictive de démonstration : frais de scolarité partiels.",
     "status": "published",
-    "is_sample": true
+    "is_sample": true,
+    "amount_period": "month"
   }
 ]

@@ -10,14 +10,14 @@ from zoneinfo import available_timezones
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 
 from app.scholarships.calendar import reminder_schedule, to_ics
-from app.scholarships.eligibility import needs_reverification
+from app.scholarships.eligibility import call_status, needs_reverification
 from app.scholarships.models import Reminder, ScholarshipResult, SearchRequest, SearchResponse
 from app.scholarships.repository import InMemoryRepository, ScholarshipRepository
 from app.scholarships.search import InvalidSearch, search
 
 router = APIRouter(prefix="/api/scholarships", tags=["scholarships"])
 
-_repository = InMemoryRepository.from_sample_file()
+_repository = InMemoryRepository.from_file()
 
 
 def get_repository() -> ScholarshipRepository:
@@ -52,7 +52,9 @@ def _get_or_404(repo: ScholarshipRepository, scholarship_id: UUID):
 def get_scholarship(scholarship_id: UUID, repo: Repo, now: Now) -> ScholarshipResult:
     scholarship = _get_or_404(repo, scholarship_id)
     return ScholarshipResult(
-        scholarship=scholarship, needs_reverification=needs_reverification(scholarship, now)
+        scholarship=scholarship,
+        needs_reverification=needs_reverification(scholarship, now),
+        call_status=call_status(scholarship, now),
     )
 
 
