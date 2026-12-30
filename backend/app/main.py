@@ -1,3 +1,4 @@
+import os
 from typing import Annotated
 
 from fastapi import FastAPI
@@ -15,11 +16,18 @@ app = FastAPI(
 
 app.include_router(scholarships_router)
 
+
+def allowed_origins() -> list[str]:
+    """Sites allowed to call the API, comma-separated in ALLOWED_ORIGINS."""
+    raw = os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000")
+    return [origin.strip().rstrip("/") for origin in raw.split(",") if origin.strip()]
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=allowed_origins(),
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 
