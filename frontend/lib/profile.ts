@@ -10,5 +10,6 @@ export const DEMO_PROFILE: StudentProfile = {
   target_levels: ["master"],
   domains: ["informatique-ia"],
   languages: ["fr"],
+  prior_degree_years: 3,
   timezone: "Africa/Porto-Novo",
 };

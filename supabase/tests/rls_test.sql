@@ -141,4 +141,38 @@ do $$ begin
 end $$;
 
 reset role;
+
+-- ---------------------------------------------------------------- Contrôles de 0002
+do $$ begin
+  begin
+    insert into public.scholarships (name, provider, provider_kind, levels, scholarship_type, amount, currency)
+    values ('Sans période', 'Test', 'government', '{master}', 'excellence', 1400, 'EUR');
+    raise exception 'FAIL: amount without period accepted';
+  exception when check_violation then null;
+  end;
+  begin
+    insert into public.scholarships (name, provider, provider_kind, levels, scholarship_type,
+                                     deadline, early_deadline, early_deadline_label)
+    values ('Anticipée après', 'Test', 'government', '{master}', 'excellence',
+            '2027-01-15', '2027-01-20', 'Date anticipée');
+    raise exception 'FAIL: early deadline after the deadline accepted';
+  exception when check_violation then null;
+  end;
+  begin
+    insert into public.scholarships (name, provider, provider_kind, levels, scholarship_type,
+                                     deadline, early_deadline)
+    values ('Anticipée muette', 'Test', 'government', '{master}', 'excellence',
+            '2027-01-15', '2027-01-10');
+    raise exception 'FAIL: unexplained early deadline accepted';
+  exception when check_violation then null;
+  end;
+  begin
+    insert into public.scholarships (name, provider, provider_kind, levels, scholarship_type,
+                                     language_requirements)
+    values ('Langues objet', 'Test', 'government', '{master}', 'excellence', '{"en": "B2"}');
+    raise exception 'FAIL: language_requirements must be an array';
+  exception when check_violation then null;
+  end;
+end $$;
+
 select 'RLS tests passed' as result;

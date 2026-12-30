@@ -434,6 +434,19 @@ h1 {
   color: #1d6b38;
 }
 
+.chip-info {
+  background: #e6effd;
+  color: #1554c0;
+}
+
+.result-notes {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
 .chip-closed {
   background: var(--border);
   color: var(--muted);
@@ -535,6 +548,10 @@ h1 {
   .chip-good {
     background: #12301d;
     color: #8fe0a8;
+  }
+  .chip-info {
+    background: #13284a;
+    color: #a9c7ff;
   }
   .not-accessible {
     color: #ffb4ab;

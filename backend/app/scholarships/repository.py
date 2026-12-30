@@ -1,7 +1,8 @@
 """Where scholarship sheets come from.
 
-Version 0.1 reads fictional sample sheets from sample_data.json. The Supabase repository
-(lot 1, next step) will implement the same interface on the `scholarships` table.
+Until Supabase is connected, sheets are read from data/scholarships.json: real
+scholarships, each checked on its official page (official_url, verified_at). The
+Supabase repository will implement the same interface on the `scholarships` table.
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ from uuid import UUID
 
 from app.scholarships.models import OfferStatus, Scholarship
 
-SAMPLE_FILE = Path(__file__).with_name("sample_data.json")
+DATA_FILE = Path(__file__).with_name("data") / "scholarships.json"
 
 
 class ScholarshipRepository(Protocol):
@@ -27,7 +28,7 @@ class InMemoryRepository:
         self._items = {s.id: s for s in scholarships}
 
     @classmethod
-    def from_sample_file(cls, path: Path = SAMPLE_FILE) -> InMemoryRepository:
+    def from_file(cls, path: Path = DATA_FILE) -> InMemoryRepository:
         raw = json.loads(path.read_text(encoding="utf-8"))
         return cls([Scholarship.model_validate(item) for item in raw])
 
