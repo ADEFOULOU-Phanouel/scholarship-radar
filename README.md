@@ -39,6 +39,7 @@ Base de données, comptes et stockage : Supabase (PostgreSQL). Le schéma du mod
 | --- | --- |
 | `POST /api/scholarships/search` | Recherche, filtres (pays, niveau, domaine, type de bourse, langue, montant, date limite, « ouverte à ma nationalité »), tri (date limite, montant, score) et score de chaque fiche pour le profil envoyé |
 | `GET /api/scholarships/{id}` | Fiche détaillée, avec l'indicateur « à revérifier » après 30 jours |
+| `POST /api/scholarships/{id}/evaluate` | Une fiche avec son score critère par critère et ses conditions cochées pour le profil envoyé (POST : le profil ne passe pas dans l'URL) |
 | `GET /api/scholarships/{id}/reminders?timezone=…` | Dates des rappels J-30, J-7 et J-1 dans le fuseau de l'étudiant |
 | `GET /api/scholarships/{id}/calendar.ics` | Export de la date limite vers Google Agenda ou un autre calendrier |
 | `POST /api/score` | Calcul direct du score à partir des sous-scores |
