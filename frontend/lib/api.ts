@@ -120,26 +120,64 @@ export interface SearchResponse {
   results: ScholarshipResult[];
 }
 
-export class ApiError extends Error {}
+export interface Reminder {
+  label: "J-30" | "J-7" | "J-1";
+  send_at: string;
+}
 
-export async function searchScholarships(
-  request: SearchRequest,
-  signal?: AbortSignal,
-): Promise<SearchResponse> {
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status?: number,
+  ) {
+    super(message);
+  }
+}
+
+async function request<T>(path: string, init: RequestInit, failure: string): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/api/scholarships/search`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(request),
-      signal,
-    });
+    response = await fetch(`${API_URL}${path}`, init);
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
     throw new ApiError("Impossible de joindre le serveur. Vérifiez votre connexion.");
   }
   if (!response.ok) {
-    throw new ApiError(`La recherche a échoué (erreur ${response.status}).`);
+    throw new ApiError(`${failure} (erreur ${response.status}).`, response.status);
   }
-  return (await response.json()) as SearchResponse;
+  return (await response.json()) as T;
+}
+
+/** One sheet with its score and condition checks for the profile (POST: the profile stays out of URLs). */
+export function evaluateScholarship(
+  id: string,
+  profile: StudentProfile,
+  signal?: AbortSignal,
+): Promise<ScholarshipResult> {
+  return request(
+    `/api/scholarships/${encodeURIComponent(id)}/evaluate`,
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(profile), signal },
+    "Impossible de charger cette bourse",
+  );
+}
+
+export function getReminders(id: string, timeZone: string, signal?: AbortSignal): Promise<Reminder[]> {
+  const query = new URLSearchParams({ timezone: timeZone });
+  return request(
+    `/api/scholarships/${encodeURIComponent(id)}/reminders?${query}`,
+    { signal },
+    "Impossible de charger les rappels",
+  );
+}
+
+export function calendarUrl(id: string): string {
+  return `${API_URL}/api/scholarships/${encodeURIComponent(id)}/calendar.ics`;
+}
+
+export function searchScholarships(request_: SearchRequest, signal?: AbortSignal): Promise<SearchResponse> {
+  return request(
+    "/api/scholarships/search",
+    { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(request_), signal },
+    "La recherche a échoué",
+  );
 }

@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { ScholarshipResult } from "@/lib/api";
 import {
   amountLabel,
@@ -40,7 +42,11 @@ export default function ScholarshipCard({
     <article className="result-card">
       <div className="result-head">
         <div className="result-titles">
-          <h2 className="result-title">{s.name}</h2>
+          <h2 className="result-title">
+            <Link href={`/bourses/${s.id}`} className="result-link">
+              {s.name}
+            </Link>
+          </h2>
           <p className="result-meta">
             {s.provider}
             {countries ? ` · ${countries}` : ""}

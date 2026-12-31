@@ -251,3 +251,44 @@ def test_api_detail_has_call_status(client):
     response = client.get(f"/api/scholarships/{TURKIYE}")
     assert response.status_code == 200
     assert response.json()["call_status"] == "expected"
+
+
+def test_evaluate_gives_points_reasons_and_checks(client):
+    response = client.post(
+        f"/api/scholarships/{DEAI}/evaluate", json=BENIN_L3.model_dump(mode="json")
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["call_status"] == "open"
+    score = body["score"]
+    assert score["accessible"] is True
+    assert abs(score["score"] - sum(score["breakdown"].values())) <= 0.5
+    assert set(score["breakdown"]) == {
+        "accessibility",
+        "profile_fit",
+        "recognition",
+        "value",
+        "feasibility",
+    }
+    statuses = {c["label"]: c["status"] for c in score["checks"]}
+    assert statuses["Anglais niveau B2 (IELTS Academic 5.5, TOEFL iBT 72)"] == "unknown"
+    assert statuses["Diplôme de 3 ans d'études au moins"] == "met"
+
+
+def test_evaluate_explains_why_a_sheet_is_closed(client):
+    response = client.post(
+        f"/api/scholarships/{AIMS}/evaluate", json=BENIN_L3.model_dump(mode="json")
+    )
+    score = response.json()["score"]
+    assert score["accessible"] is False
+    assert score["reasons"] == ["Diplôme de 4 ans d'études exigé"]
+
+
+def test_evaluate_unknown_sheet_is_404(client):
+    response = client.post(f"/api/scholarships/{uuid4()}/evaluate", json={})
+    assert response.status_code == 404
+
+
+def test_evaluate_rejects_an_invalid_profile(client):
+    response = client.post(f"/api/scholarships/{DEAI}/evaluate", json={"nationality": "Bénin"})
+    assert response.status_code == 422

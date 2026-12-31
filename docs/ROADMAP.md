@@ -6,7 +6,8 @@ Chaque lot se termine par une version publiée (`v0.1` à `v0.4`). Les référen
 
 - [ ] Maquettes et charte graphique
 - [x] Page Explorer branchée sur l'API : recherche, filtres, tri, score, états de chargement, d'erreur et vide (F28)
-- [ ] Accueil du nouvel inscrit en 3 étapes, tableau de bord, page de fiche détaillée (F26, F27, F29)
+- [x] Page de fiche détaillée : conditions cochées, score critère par critère, calendrier, pièces, export agenda (F29)
+- [ ] Accueil du nouvel inscrit en 3 étapes, tableau de bord (F26, F27)
 - [ ] Comptes étudiants, profil avec choix des domaines d'études
 - [x] Schéma de base de données du module Bourses, règles d'accès par rôle et tests (F01, F06, F09, F10)
 - [x] API de recherche, filtres, tri et validation des fiches (F01 à F03, F09)

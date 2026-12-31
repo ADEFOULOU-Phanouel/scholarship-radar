@@ -88,16 +88,7 @@ def search(
     for s in scholarships:
         if not _matches(s, f, profile, now):
             continue
-        score = None
-        if profile is not None:
-            r = score_scholarship(s, profile, now)
-            score = ScoreDetail(
-                score=r.score,
-                accessible=r.accessible,
-                breakdown={c.value: v for c, v in r.breakdown.items()},
-                reasons=r.reasons,
-                checks=condition_checks(s, profile, now),
-            )
+        score = score_detail(s, profile, now) if profile is not None else None
         results.append(
             ScholarshipResult(
                 scholarship=s,
@@ -122,4 +113,16 @@ def search(
         page=request.page,
         page_size=request.page_size,
         results=results[start : start + request.page_size],
+    )
+
+
+def score_detail(scholarship: Scholarship, profile: StudentProfile, now: datetime) -> ScoreDetail:
+    """Score, points per criterion, reasons and condition checks of one sheet for one profile."""
+    r = score_scholarship(scholarship, profile, now)
+    return ScoreDetail(
+        score=r.score,
+        accessible=r.accessible,
+        breakdown={c.value: v for c, v in r.breakdown.items()},
+        reasons=r.reasons,
+        checks=condition_checks(scholarship, profile, now),
     )

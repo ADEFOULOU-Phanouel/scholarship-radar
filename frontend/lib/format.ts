@@ -109,6 +109,8 @@ export function dayMonth(isoDate: string): string {
 
 const PERIOD_SUFFIX = { month: "/mois", year: "/an", total: " au total" } as const;
 
+export const PERIOD_WORDS = { month: "par mois", year: "par an", total: "au total" } as const;
+
 /** "1 400 €/mois" — null when the amount is not published. */
 export function amountLabel(
   amount: number | null,
@@ -116,10 +118,68 @@ export function amountLabel(
   period: "month" | "year" | "total" | null,
 ): string | null {
   if (amount === null || currency === null) return null;
+  // useGrouping "always": "1 400 €" (fr-FR would otherwise write "1400 €").
   const money = new Intl.NumberFormat("fr-FR", {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
+    useGrouping: "always",
   }).format(amount);
   return period ? `${money}${PERIOD_SUFFIX[period]}` : money;
+}
+
+export const COVER_LABELS: Record<Cover, string> = {
+  tuition: "Frais de scolarité",
+  stipend: "Allocation de vie",
+  travel: "Voyage",
+  insurance: "Assurance",
+  housing: "Logement",
+};
+
+export const LANGUAGE_NAMES: Record<string, string> = {
+  fr: "Français",
+  en: "Anglais",
+  de: "Allemand",
+  es: "Espagnol",
+  pt: "Portugais",
+  it: "Italien",
+  tr: "Turc",
+  zh: "Chinois",
+  ar: "Arabe",
+};
+
+/** Criteria of the scholarship score, in display order, with their weight out of 100. */
+export const SCHOLARSHIP_CRITERIA = [
+  { key: "accessibility", label: "Accessibilité", weight: 35 },
+  { key: "profile_fit", label: "Adéquation au profil", weight: 25 },
+  { key: "recognition", label: "Reconnaissance", weight: 15 },
+  { key: "value", label: "Valeur", weight: 15 },
+  { key: "feasibility", label: "Faisabilité", weight: 10 },
+] as const;
+
+/** "18 janv. 2027 à 12 h 00" in the student's time zone. */
+export function dateTime(iso: string, timeZone = "Africa/Porto-Novo"): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  })
+    .formatToParts(new Date(iso))
+    .reduce<Record<string, string>>((acc, p) => ({ ...acc, [p.type]: p.value }), {});
+  return `${shortDate(iso, timeZone)} à ${Number(parts.hour)} h ${parts.minute}`;
+}
+
+/** "1,5" — French decimal comma, at most one decimal. */
+export function points(value: number): string {
+  return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(value);
+}
+
+/** Host name of an official link, without "www.". */
+export function hostName(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
 }

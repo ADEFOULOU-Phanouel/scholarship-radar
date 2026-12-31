@@ -11,9 +11,15 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response
 
 from app.scholarships.calendar import reminder_schedule, to_ics
 from app.scholarships.eligibility import call_status, needs_reverification
-from app.scholarships.models import Reminder, ScholarshipResult, SearchRequest, SearchResponse
+from app.scholarships.models import (
+    Reminder,
+    ScholarshipResult,
+    SearchRequest,
+    SearchResponse,
+    StudentProfile,
+)
 from app.scholarships.repository import InMemoryRepository, ScholarshipRepository
-from app.scholarships.search import InvalidSearch, search
+from app.scholarships.search import InvalidSearch, score_detail, search
 
 router = APIRouter(prefix="/api/scholarships", tags=["scholarships"])
 
@@ -53,6 +59,23 @@ def get_scholarship(scholarship_id: UUID, repo: Repo, now: Now) -> ScholarshipRe
     scholarship = _get_or_404(repo, scholarship_id)
     return ScholarshipResult(
         scholarship=scholarship,
+        needs_reverification=needs_reverification(scholarship, now),
+        call_status=call_status(scholarship, now),
+    )
+
+
+@router.post("/{scholarship_id}/evaluate", response_model=ScholarshipResult)
+def evaluate_scholarship(
+    scholarship_id: UUID, profile: StudentProfile, repo: Repo, now: Now
+) -> ScholarshipResult:
+    """One sheet with its score, points per criterion and condition checks for ``profile``.
+
+    A POST because the profile is personal data: it must not end up in URLs and logs.
+    """
+    scholarship = _get_or_404(repo, scholarship_id)
+    return ScholarshipResult(
+        scholarship=scholarship,
+        score=score_detail(scholarship, profile, now),
         needs_reverification=needs_reverification(scholarship, now),
         call_status=call_status(scholarship, now),
     )
